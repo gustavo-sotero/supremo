@@ -78,8 +78,13 @@
   .btn-search {
     width: 100%;
     border-radius: 0 0 16px 16px;
-    height: 56px;
+    height: 70px !important;
+    min-height: 70px !important;
     flex: 1 1 100%;
+  }
+
+  .btn-search i {
+    font-size: 28px;
   }
 
   .header .navbar-collapse {
@@ -245,7 +250,12 @@
 
   .btn-search {
     border-radius: 0 0 12px 12px;
-    height: 52px;
+    height: 70px !important;
+    min-height: 70px !important;
+  }
+
+  .btn-search i {
+    font-size: 26px;
   }
 
   .property-grid > [class*='col-'] {
