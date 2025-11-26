@@ -300,7 +300,7 @@
   align-items: center;
   justify-content: center;
   width: 42px;
-  height: 42px;
+  height: 32px;
   border: 1.5px solid #d1d5db;
   border-radius: 8px;
   color: #6b7280;
@@ -368,7 +368,7 @@
   border: 1.5px solid #d1d5db;
   color: #6b7280;
   width: 42px;
-  height: 42px;
+  height: 32px;
   border-radius: 8px;
   display: flex;
   align-items: center;
