@@ -1,0 +1,292 @@
+/* =====================================================
+   RESPONSIVE STYLES
+   ===================================================== */
+
+/* Large devices (desktops, less than 1200px) */
+@media (max-width: 1199.98px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  .search-field {
+    padding: 18px 16px;
+  }
+
+  .search-field label {
+    font-size: 14px;
+  }
+
+  .search-field .form-select,
+  .search-field .form-control {
+    font-size: 13px;
+  }
+}
+
+/* Ajuste para telas maiores - navbar inline */
+@media (min-width: 992px) {
+  .header .navbar-collapse {
+    background: transparent;
+    margin-top: 0;
+    padding: 0;
+  }
+}
+
+/* Medium devices (tablets, less than 992px) */
+@media (max-width: 991.98px) {
+  .hero {
+    min-height: 70vh;
+    padding-top: 100px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  .search-box {
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .search-fields {
+    flex-wrap: wrap;
+  }
+
+  .search-field {
+    flex: 1 1 calc(50% - 40px);
+    min-width: 140px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .search-field:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .search-divider {
+    display: none;
+  }
+
+  .search-field-code {
+    flex: 1 1 calc(50% - 40px);
+  }
+
+  .btn-search {
+    width: 100%;
+    border-radius: 0 0 16px 16px;
+    height: 56px;
+    flex: 1 1 100%;
+  }
+
+  .header .navbar-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    margin: 15px;
+  }
+
+  .header .navbar-nav {
+    padding: 0 15px;
+  }
+
+  .header .nav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .header .nav-item:last-child {
+    border-bottom: none;
+  }
+
+  .header .nav-link {
+    padding: 12px 0;
+  }
+
+  .section-header {
+    text-align: center;
+  }
+
+  .section-header.d-flex {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .section-nav-link {
+    justify-content: center;
+  }
+
+  .about-content {
+    padding: 40px 35px;
+  }
+
+  .about-image {
+    min-height: 350px;
+    margin-top: 0;
+  }
+
+  .about-image img {
+    border-radius: 0 0 20px 20px;
+  }
+
+  .about-title {
+    font-size: 2rem;
+  }
+}
+
+/* Small devices (landscape phones, less than 768px) */
+@media (max-width: 767.98px) {
+  .header {
+    padding: 10px 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .hero-title {
+    font-size: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .city-card {
+    margin-bottom: 20px;
+  }
+
+  .city-arrow-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .city-arrow-btn i {
+    font-size: 14px;
+  }
+
+  .property-card {
+    margin-bottom: 20px;
+  }
+
+  .cta-card {
+    padding: 35px 30px;
+    min-height: 180px;
+  }
+
+  .cta-title {
+    font-size: 1.75rem;
+  }
+
+  .footer-top .row {
+    text-align: center;
+  }
+
+  .footer-phone {
+    margin-top: 15px;
+  }
+
+  .footer-main .col-lg-2,
+  .footer-main .col-lg-3 {
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .hero {
+    min-height: auto;
+    padding-top: 70px;
+  }
+
+  .hero-title {
+    font-size: 1.35rem;
+  }
+
+  .search-box {
+    border-radius: 12px;
+  }
+
+  .search-fields {
+    flex-direction: column;
+  }
+
+  .search-field {
+    flex: 1 1 100%;
+    padding: 14px 20px;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .search-field label {
+    font-size: 14px;
+  }
+
+  .search-field .form-select,
+  .search-field .form-control {
+    font-size: 14px;
+  }
+
+  .search-field-code {
+    flex: 1 1 100%;
+  }
+
+  .btn-search {
+    border-radius: 0 0 12px 12px;
+    height: 52px;
+  }
+
+  .property-grid > [class*='col-'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+  }
+
+  .about-content {
+    padding: 30px 25px;
+  }
+
+  .about-title {
+    font-size: 1.75rem;
+  }
+
+  .about-text {
+    font-size: 13px;
+  }
+
+  .cta-card {
+    padding: 30px 25px;
+    min-height: 160px;
+  }
+
+  .cta-title {
+    font-size: 1.5rem;
+  }
+
+  .cta-label {
+    font-size: 13px;
+  }
+
+  .property-specs {
+    gap: 10px;
+  }
+
+  .footer-title {
+    margin-top: 20px;
+  }
+}

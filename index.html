@@ -4,12 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Encontre os melhores imóveis na Praia Brava e Fazenda em Itajaí. Apartamentos, casas e coberturas exclusivas. Supremo - Soluções em Negócios Imobiliários.">
+    <meta name="keywords"
+        content="imóveis Itajaí, apartamentos Praia Brava, imóveis Fazenda, imobiliária Itajaí, apartamentos à venda">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
     <title>Supremo - Soluções Negócios Imobiliários</title>
 
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -23,18 +38,19 @@
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
                 <button class="navbar-toggler border-0 p-0 me-3" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav">
-                    <i class="fas fa-bars"></i>
+                    data-bs-target="#navbarNav" aria-label="Toggle navigation" aria-expanded="false"
+                    aria-controls="navbarNav">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
                 </button>
-                <a class="navbar-brand mx-auto mx-lg-0" href="#">
+                <a class="navbar-brand mx-auto mx-lg-0" href="#inicio" aria-label="Ir para o início">
                     <img src="img/logo-supremo-branco.png" alt="Supremo" class="logo">
                 </a>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="#">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Imóveis</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#inicio" aria-current="page">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#imoveis">Imóveis</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
                     </ul>
                 </div>
                 <a href="tel:4798765432" class="phone-link d-none d-lg-flex align-items-center">
@@ -46,7 +62,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <section id="inicio" class="hero">
         <div class="hero-overlay"></div>
         <div class="container">
             <div class="hero-content">
@@ -54,77 +70,89 @@
 
                 <!-- Search Form -->
                 <div class="search-box">
-                    <form class="search-form">
-                        <div class="row g-2 align-items-center">
-                            <div class="col-lg col-md-6">
-                                <div class="form-group">
-                                    <label><i class="fas fa-home"></i> Tipos</label>
-                                    <select class="form-select">
-                                        <option selected>Todos</option>
-                                        <option>Apartamento</option>
-                                        <option>Casa</option>
-                                        <option>Cobertura</option>
-                                        <option>Sala Comercial</option>
-                                    </select>
-                                </div>
+                    <form class="search-form" id="propertySearchForm" action="#" method="get" role="search">
+                        <div class="search-fields">
+                            <div class="search-field">
+                                <label for="propertyType" style="cursor: pointer;">
+                                    <i class="fas fa-home"></i>
+                                    <span>Tipos</span>
+                                    <i class="fas fa-chevron-down caret"></i>
+                                </label>
+                                <select class="form-select" id="propertyType" name="tipo">
+                                    <option value="" selected>Selecione</option>
+                                    <option>Apartamento</option>
+                                    <option>Casa</option>
+                                    <option>Cobertura</option>
+                                    <option>Sala Comercial</option>
+                                </select>
                             </div>
-                            <div class="col-lg col-md-6">
-                                <div class="form-group">
-                                    <label><i class="fas fa-map-marker-alt"></i> Cidades</label>
-                                    <select class="form-select">
-                                        <option selected>Todas</option>
-                                        <option>Itajaí</option>
-                                        <option>Balneário Camboriú</option>
-                                        <option>Navegantes</option>
-                                    </select>
-                                </div>
+                            <div class="search-field">
+                                <label for="city" style="cursor: pointer;">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Cidades</span>
+                                    <i class="fas fa-chevron-down caret"></i>
+                                </label>
+                                <select class="form-select" id="city" name="cidade">
+                                    <option value="">Selecione</option>
+                                    <option selected>Itajaí</option>
+                                    <option>Balneário Camboriú</option>
+                                    <option>Navegantes</option>
+                                </select>
                             </div>
-                            <div class="col-lg col-md-6">
-                                <div class="form-group">
-                                    <label><i class="fas fa-map"></i> Bairro</label>
-                                    <select class="form-select">
-                                        <option selected>Todos</option>
-                                        <option>Praia Brava</option>
-                                        <option>Fazenda</option>
-                                        <option>Centro</option>
-                                    </select>
-                                </div>
+                            <div class="search-field">
+                                <label for="neighborhood" style="cursor: pointer;">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Bairros</span>
+                                    <i class="fas fa-chevron-down caret"></i>
+                                </label>
+                                <select class="form-select" id="neighborhood" name="bairro">
+                                    <option value="" selected>Selecione</option>
+                                    <option>Praia Brava</option>
+                                    <option>Fazenda</option>
+                                    <option>Centro</option>
+                                </select>
                             </div>
-                            <div class="col-lg col-md-6">
-                                <div class="form-group">
-                                    <label><i class="fas fa-dollar-sign"></i> Valor</label>
-                                    <select class="form-select">
-                                        <option selected>Qualquer</option>
-                                        <option>Até R$ 500.000</option>
-                                        <option>R$ 500.000 - R$ 1.000.000</option>
-                                        <option>R$ 1.000.000 - R$ 2.000.000</option>
-                                        <option>Acima de R$ 2.000.000</option>
-                                    </select>
-                                </div>
+                            <div class="search-field">
+                                <label for="priceRange" style="cursor: pointer;">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <span>Valor</span>
+                                    <i class="fas fa-chevron-down caret"></i>
+                                </label>
+                                <select class="form-select" id="priceRange" name="valor">
+                                    <option value="" selected>Selecione</option>
+                                    <option>Até R$ 500.000</option>
+                                    <option>R$ 500.000 - R$ 1.000.000</option>
+                                    <option>R$ 1.000.000 - R$ 2.000.000</option>
+                                    <option>Acima de R$ 2.000.000</option>
+                                </select>
                             </div>
-                            <div class="col-lg-2 col-md-6">
-                                <div class="form-group">
-                                    <label><i class="fas fa-hashtag"></i> Código</label>
-                                    <input type="text" class="form-control" placeholder="Código">
-                                </div>
+                            <div class="search-divider"></div>
+                            <div class="search-field search-field-code">
+                                <label for="propertyCode" style="cursor: pointer;">
+                                    <span>Código</span>
+                                </label>
+                                <input type="text" class="form-control" id="propertyCode" name="codigo">
                             </div>
-                            <div class="col-lg-auto col-md-6">
-                                <button type="submit" class="btn btn-search">
-                                    <i class="fas fa-search" aria-hidden="true"></i>
-                                </button>
-                            </div>
+                            <button type="submit" class="btn-search" aria-label="Buscar imóveis">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
                         </div>
                     </form>
-                    <div class="advanced-search">
-                        <a href="#" class="advanced-link">Busca Avançada <i class="fas fa-sliders-h ms-1"></i></a>
-                    </div>
+                </div>
+
+                <!-- Advanced Search Button -->
+                <div class="advanced-search-container">
+                    <button type="button" class="btn-advanced-search" aria-label="Busca Avançada">
+                        Busca Avançada
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Conheça nossos Imóveis -->
-    <section class="section-cities py-5">
+    <section id="imoveis" class="section-cities py-5">
         <div class="container">
             <div class="section-header text-center mb-5">
                 <h2 class="section-title">Conheça nossos Imóveis</h2>
@@ -136,25 +164,38 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="city-card">
                         <div class="city-image">
-                            <img src="img/cidade.webp" alt="Itajaí">
+                            <img src="img/cidade.webp" alt="Imóveis em Itajaí, Santa Catarina" loading="lazy"
+                                width="400" height="260"
+                                sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw">
                             <div class="city-overlay">
-                                <h3 class="city-name">Itajaí</h3>
-                                <span class="city-state">Santa Catarina</span>
+                                <div class="city-overlay-content">
+                                    <h3 class="city-name">Itajaí</h3>
+                                    <span class="city-state"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                        Santa Catarina</span>
+                                </div>
+                                <button type="button" class="city-arrow-btn" aria-label="Ver imóveis em Itajaí">
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="city-links">
                             <ul>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Apartamentos no bairro Fazenda</a>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Apartamentos no bairro Fazenda</button>
                                 </li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Apartamentos com 3 quartos em
-                                        Itajaí</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Lançamentos em Itajaí</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Apartamentos acima de 100m² em
-                                        Itajaí</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Apartamentos Mobiliados em
-                                        Itajaí</a></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Apartamentos com 3 quartos em
+                                        Itajaí</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Lançamentos em Itajaí</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Apartamentos acima de 100m² em
+                                        Itajaí</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Apartamentos Mobiliados em
+                                        Itajaí</button></li>
                             </ul>
-                            <a href="#" class="view-all">Ver todos imóveis</a>
+                            <button type="button" class="view-all">Ver todos imóveis</button>
                         </div>
                     </div>
                 </div>
@@ -163,21 +204,33 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="city-card">
                         <div class="city-image">
-                            <img src="img/cidade.webp" alt="Praia Brava">
+                            <img src="img/cidade.webp" alt="Imóveis na Praia Brava, Itajaí" loading="lazy" width="400"
+                                height="260" sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw">
                             <div class="city-overlay">
-                                <h3 class="city-name">Praia Brava</h3>
-                                <span class="city-state">Santa Catarina</span>
+                                <div class="city-overlay-content">
+                                    <h3 class="city-name">Praia Brava</h3>
+                                    <span class="city-state"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                        Santa Catarina</span>
+                                </div>
+                                <button type="button" class="city-arrow-btn" aria-label="Ver imóveis na Praia Brava">
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="city-links">
                             <ul>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Apartamento na Praia Brava</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Mobiliados na Praia Brava</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Frente Mar na Praia Brava</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> 3 quartos na Praia Brava</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Lançamentos na Praia Brava</a></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Apartamento na Praia Brava</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Mobiliados na Praia Brava</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Frente Mar na Praia Brava</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> 3 quartos na Praia Brava</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Lançamentos na Praia Brava</button></li>
                             </ul>
-                            <a href="#" class="view-all">Ver todos imóveis</a>
+                            <button type="button" class="view-all">Ver todos imóveis</button>
                         </div>
                     </div>
                 </div>
@@ -186,26 +239,40 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="city-card">
                         <div class="city-image">
-                            <img src="img/cidade.webp" alt="Balneário Camboriú">
+                            <img src="img/cidade.webp" alt="Imóveis em Balneário Camboriú, Santa Catarina"
+                                loading="lazy" width="400" height="260"
+                                sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw">
                             <div class="city-overlay">
-                                <h3 class="city-name">Balneário Camboriú</h3>
-                                <span class="city-state">Santa Catarina</span>
+                                <div class="city-overlay-content">
+                                    <h3 class="city-name">Balneário Camboriú</h3>
+                                    <span class="city-state"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                        Santa Catarina</span>
+                                </div>
+                                <button type="button" class="city-arrow-btn"
+                                    aria-label="Ver imóveis em Balneário Camboriú">
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
                             </div>
                         </div>
                         <div class="city-links">
                             <ul>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Cobertura Balneário Camboriú</a>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Cobertura Balneário Camboriú</button>
                                 </li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Apartamento em Balneário
-                                        Camboriú</a></li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Balneário Camboriú 3 quartos</a>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Apartamento em Balneário
+                                        Camboriú</button></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Balneário Camboriú 3 quartos</button>
                                 </li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Frente mar Balneário Camboriú</a>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Frente mar Balneário Camboriú</button>
                                 </li>
-                                <li><a href="#"><i class="fas fa-chevron-right"></i> Mobiliados em Balneário
-                                        Camboriú</a></li>
+                                <li><button type="button" class="btn-link"><i class="fas fa-chevron-right"
+                                            aria-hidden="true"></i> Mobiliados em Balneário
+                                        Camboriú</button></li>
                             </ul>
-                            <a href="#" class="view-all">Ver todos imóveis</a>
+                            <button type="button" class="view-all">Ver todos imóveis</button>
                         </div>
                     </div>
                 </div>
@@ -213,102 +280,24 @@
         </div>
     </section>
 
+    <!-- Divisor -->
+    <hr class="section-divider">
+
     <!-- Destaques -->
     <section class="section-highlights py-5">
         <div class="container">
             <div class="section-header d-flex justify-content-between align-items-center mb-4">
                 <h2 class="section-title mb-0">Destaques</h2>
-                <div class="section-nav">
-                    <a href="#" class="btn-nav me-2">Ver mais</a>
-                    <button class="btn-arrow me-2" type="button" aria-label="Ver anterior"
-                        data-carousel-target="highlights" data-direction="prev">
-                        <i class="fas fa-arrow-left"></i>
-                    </button>
-                    <button class="btn-arrow" type="button" aria-label="Ver próximo" data-carousel-target="highlights"
-                        data-direction="next">
+                <a href="#" class="section-nav-link">
+                    <span>Ver mais</span>
+                    <span class="nav-arrow">
                         <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
+                    </span>
+                </a>
             </div>
 
-            <div class="row g-4 property-carousel" data-carousel="highlights">
-                <!-- Property 1 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="property-card">
-                        <div class="property-image">
-                            <img src="img/imovel.jpg" alt="Torres da Brava Sirena">
-                            <div class="property-badges">
-                                <span class="badge badge-exclusive">EXCLUSIVO</span>
-                                <span class="badge badge-launch">NA PLANTA</span>
-                            </div>
-                        </div>
-                        <div class="property-info">
-                            <div class="property-price-row">
-                                <span class="property-price">R$ 2.180.000</span>
-                                <span class="property-code">Cód. 16</span>
-                            </div>
-                            <h3 class="property-title">Torres da Brava Sirena • Apartamento</h3>
-                            <p class="property-address">Rua Luiz Carpizan - Praia Brava, Itajaí</p>
-                            <div class="property-specs">
-                                <span><i class="fas fa-ruler-combined"></i> 119m²</span>
-                                <span><i class="fas fa-bed"></i> 3 quartos</span>
-                                <span><i class="fas fa-bath"></i> 1 suíte</span>
-                                <span><i class="fas fa-car"></i> 2 vagas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Property 2 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="property-card">
-                        <div class="property-image">
-                            <img src="img/imovel.jpg" alt="Riviera Business & Mall">
-                            <div class="property-badges">
-                                <span class="badge badge-furnished">MOBILIADO</span>
-                                <span class="badge badge-exclusive">EXCLUSIVO</span>
-                            </div>
-                        </div>
-                        <div class="property-info">
-                            <div class="property-price-row">
-                                <span class="property-price">R$ 1.300.000</span>
-                                <span class="property-code">Cód. 14</span>
-                            </div>
-                            <h3 class="property-title">Riviera Business & Mall • Sala Comercial</h3>
-                            <p class="property-address">Avenida Osvaldo Reis - Praia Brava, Itajaí</p>
-                            <div class="property-specs">
-                                <span><i class="fas fa-ruler-combined"></i> 49m²</span>
-                                <span><i class="fas fa-car"></i> 1 vaga</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Property 3 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="property-card">
-                        <div class="property-image">
-                            <img src="img/imovel.jpg" alt="Brisa do Mar">
-                            <div class="property-badges">
-                                <span class="badge badge-furnished">MOBILIADO</span>
-                            </div>
-                        </div>
-                        <div class="property-info">
-                            <div class="property-price-row">
-                                <span class="property-price">R$ 3.600.000</span>
-                                <span class="property-code">Cód. 17</span>
-                            </div>
-                            <h3 class="property-title">Brisa do Mar • Cobertura</h3>
-                            <p class="property-address">Rua Camboriú - Fazenda, Itajaí</p>
-                            <div class="property-specs">
-                                <span><i class="fas fa-ruler-combined"></i> 264m²</span>
-                                <span><i class="fas fa-bed"></i> 3 quartos</span>
-                                <span><i class="fas fa-bath"></i> 2 suítes</span>
-                                <span><i class="fas fa-car"></i> 2 vagas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="row g-4 property-grid">
+                <!-- Properties will be dynamically rendered by render-properties.js -->
             </div>
         </div>
     </section>
@@ -318,105 +307,22 @@
         <div class="container">
             <div class="section-header d-flex justify-content-between align-items-center mb-4">
                 <h2 class="section-title text-white mb-0">Exclusivos</h2>
-                <div class="section-nav">
-                    <a href="#" class="btn-nav btn-nav-light me-2">Ver mais</a>
-                    <button class="btn-arrow btn-arrow-light me-2" type="button" aria-label="Ver anterior"
-                        data-carousel-target="exclusive" data-direction="prev">
-                        <i class="fas fa-arrow-left"></i>
-                    </button>
-                    <button class="btn-arrow btn-arrow-light" type="button" aria-label="Ver próximo"
-                        data-carousel-target="exclusive" data-direction="next">
+                <a href="#" class="section-nav-link section-nav-link-light">
+                    <span>Ver mais</span>
+                    <span class="nav-arrow">
                         <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
+                    </span>
+                </a>
             </div>
 
-            <div class="row g-4 property-carousel" data-carousel="exclusive">
-                <!-- Exclusive Property 1 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="property-card">
-                        <div class="property-image">
-                            <img src="img/imovel.jpg" alt="Brava Select">
-                            <div class="property-badges">
-                                <span class="badge badge-exclusive">EXCLUSIVO</span>
-                            </div>
-                        </div>
-                        <div class="property-info">
-                            <div class="property-price-row">
-                                <span class="property-price">R$ 2.400.000</span>
-                                <span class="property-code">Cód. 20</span>
-                            </div>
-                            <h3 class="property-title">Brava Select • Apartamento</h3>
-                            <p class="property-address">Rua Conselheiro Julio Kurrn - Praia Brava, Itajaí</p>
-                            <div class="property-specs">
-                                <span><i class="fas fa-ruler-combined"></i> 105m²</span>
-                                <span><i class="fas fa-bed"></i> 3 quartos</span>
-                                <span><i class="fas fa-bath"></i> 1 suíte</span>
-                                <span><i class="fas fa-car"></i> 2 vagas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Exclusive Property 2 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="property-card">
-                        <div class="property-image">
-                            <img src="img/imovel.jpg" alt="Splendore">
-                            <div class="property-badges">
-                                <span class="badge badge-exclusive">EXCLUSIVO</span>
-                                <span class="badge badge-launch">NA PLANTA</span>
-                            </div>
-                        </div>
-                        <div class="property-info">
-                            <div class="property-price-row">
-                                <span class="property-price">R$ 3.100.000</span>
-                                <span class="property-code">Cód. 18</span>
-                            </div>
-                            <h3 class="property-title">Splendore • Apartamento</h3>
-                            <p class="property-address">Rua Flamboyants - Praia Brava, Itajaí</p>
-                            <div class="property-specs">
-                                <span><i class="fas fa-ruler-combined"></i> 125m²</span>
-                                <span><i class="fas fa-bed"></i> 3 quartos</span>
-                                <span><i class="fas fa-bath"></i> 1 suíte</span>
-                                <span><i class="fas fa-car"></i> 2 vagas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Exclusive Property 3 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="property-card">
-                        <div class="property-image">
-                            <img src="img/imovel.jpg" alt="Torres da Brava Sirena">
-                            <div class="property-badges">
-                                <span class="badge badge-exclusive">EXCLUSIVO</span>
-                                <span class="badge badge-launch">NA PLANTA</span>
-                            </div>
-                        </div>
-                        <div class="property-info">
-                            <div class="property-price-row">
-                                <span class="property-price">R$ 2.180.000</span>
-                                <span class="property-code">Cód. 16</span>
-                            </div>
-                            <h3 class="property-title">Torres da Brava Sirena • Apartamento</h3>
-                            <p class="property-address">Rua Luiz Carpizan - Praia Brava, Itajaí</p>
-                            <div class="property-specs">
-                                <span><i class="fas fa-ruler-combined"></i> 119m²</span>
-                                <span><i class="fas fa-bed"></i> 3 quartos</span>
-                                <span><i class="fas fa-bath"></i> 1 suíte</span>
-                                <span><i class="fas fa-car"></i> 2 vagas</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="row g-4 property-grid">
+                <!-- Properties will be dynamically rendered by render-properties.js -->
             </div>
         </div>
     </section>
 
     <!-- Sobre - Supremo CRM -->
-    <section class="section-about py-5">
+    <section id="sobre" class="section-about py-5">
         <div class="container">
             <div class="about-card">
                 <div class="row align-items-center">
@@ -437,12 +343,14 @@
                                 negócio. Venha nos conhecer e entender como podemos fazer a diferença na sua aquisição
                                 imobiliária no litoral catarinense.
                             </p>
-                            <a href="#" class="btn btn-about">Ver mais <i class="fas fa-arrow-right ms-2"></i></a>
+                            <button type="button" class="btn btn-about">Ver mais <span class="btn-arrow-icon"><i
+                                        class="fas fa-arrow-right" aria-hidden="true"></i></span></button>
                         </div>
                     </div>
                     <div class="col-lg-5">
                         <div class="about-image">
-                            <img src="img/corretor.webp" alt="Corretor" class="img-fluid">
+                            <img src="img/corretor.webp" alt="Consultor imobiliário da Supremo CRM" class="img-fluid"
+                                loading="lazy" width="500" height="600">
                         </div>
                     </div>
                 </div>
@@ -451,21 +359,23 @@
     </section>
 
     <!-- CTAs -->
-    <section class="section-cta py-5">
+    <section id="contato" class="section-cta">
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="cta-card cta-orange">
                         <span class="cta-label">Anuncie</span>
-                        <h3 class="cta-title">Seu Imóvel</h3>
-                        <a href="#" class="btn btn-cta">Anunciar <i class="fas fa-arrow-right ms-2"></i></a>
+                        <h3 class="cta-title">Seu imóvel</h3>
+                        <button type="button" class="btn btn-cta">Anunciar <span class="btn-arrow-icon"><i
+                                    class="fas fa-arrow-right" aria-hidden="true"></i></span></button>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="cta-card cta-dark">
-                        <span class="cta-label">Corretores</span>
+                        <span class="cta-label">Conheça a nossa</span>
                         <h3 class="cta-title">Equipe</h3>
-                        <a href="#" class="btn btn-cta">Acessar <i class="fas fa-arrow-right ms-2"></i></a>
+                        <button type="button" class="btn btn-cta">Acessar <span class="btn-arrow-icon"><i
+                                    class="fas fa-arrow-right" aria-hidden="true"></i></span></button>
                     </div>
                 </div>
             </div>
@@ -478,16 +388,20 @@
             <div class="footer-top py-4">
                 <div class="row align-items-center">
                     <div class="col-lg-4 col-md-6 mb-3 mb-lg-0">
-                        <a href="#" class="footer-logo">
+                        <a href="#inicio" class="footer-logo" aria-label="Voltar ao topo">
                             <img src="img/logo-supremo-branco.png" alt="Supremo">
                         </a>
                     </div>
                     <div class="col-lg-4 col-md-6 mb-3 mb-lg-0 text-center">
                         <div class="social-links">
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#"><i class="fab fa-youtube"></i></a>
-                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <button type="button" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"
+                                    aria-hidden="true"></i></button>
+                            <button type="button" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"
+                                    aria-hidden="true"></i></button>
+                            <button type="button" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"
+                                    aria-hidden="true"></i></button>
+                            <button type="button" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"
+                                    aria-hidden="true"></i></button>
                         </div>
                     </div>
                     <div class="col-lg-4 text-lg-end">
@@ -506,46 +420,49 @@
                     <div class="col-lg-2 col-md-4 col-6 mb-4">
                         <h5 class="footer-title">Navegação</h5>
                         <ul class="footer-links">
-                            <li><a href="#">Página Inicial</a></li>
-                            <li><a href="#">Buscar Imóveis</a></li>
-                            <li><a href="#">Empreendimentos</a></li>
-                            <li><a href="#">Anuncie seu imóvel</a></li>
-                            <li><a href="#">Sobre Nós</a></li>
-                            <li><a href="#">Entre em Contato</a></li>
-                            <li><a href="#">Política de Privacidade</a></li>
+                            <li><a href="#inicio">Página Inicial</a></li>
+                            <li><a href="#imoveis">Buscar Imóveis</a></li>
+                            <li><button type="button" class="btn-link">Empreendimentos</button></li>
+                            <li><button type="button" class="btn-link">Anuncie seu imóvel</button></li>
+                            <li><a href="#sobre">Sobre Nós</a></li>
+                            <li><a href="#contato">Entre em Contato</a></li>
+                            <li><button type="button" class="btn-link">Política de Privacidade</button></li>
                         </ul>
                     </div>
                     <div class="col-lg-2 col-md-4 col-6 mb-4">
                         <h5 class="footer-title">Mais Buscados</h5>
                         <ul class="footer-links">
-                            <li><a href="#">3 quartos na Praia Brava</a></li>
-                            <li><a href="#">Imóveis até 5 milhões</a></li>
-                            <li><a href="#">Apartamento em Balneário Camboriú</a></li>
-                            <li><a href="#">Cobertura Balneário Camboriú</a></li>
-                            <li><a href="#">Cobertura Navegantes</a></li>
-                            <li><a href="#">2 quartos em Camboriú</a></li>
-                            <li><a href="#">Apartamentos no bairro Fazenda</a></li>
+                            <li><button type="button" class="btn-link">3 quartos na Praia Brava</button></li>
+                            <li><button type="button" class="btn-link">Imóveis até 5 milhões</button></li>
+                            <li><button type="button" class="btn-link">Apartamento em Balneário
+                                    Camboriú</button></li>
+                            <li><button type="button" class="btn-link">Cobertura Balneário Camboriú</button>
+                            </li>
+                            <li><button type="button" class="btn-link">Cobertura Navegantes</button></li>
+                            <li><button type="button" class="btn-link">2 quartos em Camboriú</button></li>
+                            <li><button type="button" class="btn-link">Apartamentos no bairro Fazenda</button>
+                            </li>
                         </ul>
                     </div>
                     <div class="col-lg-2 col-md-4 col-6 mb-4">
                         <h5 class="footer-title">Regiões em Destaque</h5>
                         <ul class="footer-links">
-                            <li><a href="#">Apartamento em Camboriú</a></li>
-                            <li><a href="#">Apartamentos 3 vagas</a></li>
-                            <li><a href="#">Com 100m² ou mais</a></li>
-                            <li><a href="#">Apartamentos Frente Mar</a></li>
-                            <li><a href="#">Mobiliados em Navegantes</a></li>
-                            <li><a href="#">Navegantes 3 quartos</a></li>
-                            <li><a href="#">Mobiliados na Praia Brava</a></li>
+                            <li><button type="button" class="btn-link">Apartamento em Camboriú</button></li>
+                            <li><button type="button" class="btn-link">Apartamentos 3 vagas</button></li>
+                            <li><button type="button" class="btn-link">Com 100m² ou mais</button></li>
+                            <li><button type="button" class="btn-link">Apartamentos Frente Mar</button></li>
+                            <li><button type="button" class="btn-link">Mobiliados em Navegantes</button></li>
+                            <li><button type="button" class="btn-link">Navegantes 3 quartos</button></li>
+                            <li><button type="button" class="btn-link">Mobiliados na Praia Brava</button></li>
                         </ul>
                     </div>
                     <div class="col-lg-3 col-md-6 col-6 mb-4">
                         <h5 class="footer-title">Destaques</h5>
                         <ul class="footer-links">
-                            <li><a href="#">Riviera Business & Mall</a></li>
-                            <li><a href="#">Brava Select</a></li>
-                            <li><a href="#">Splendore Residence</a></li>
-                            <li><a href="#">Torres da Brava Sirena</a></li>
+                            <li><button type="button" class="btn-link">Riviera Business & Mall</button></li>
+                            <li><button type="button" class="btn-link">Brava Select</button></li>
+                            <li><button type="button" class="btn-link">Splendore Residence</button></li>
+                            <li><button type="button" class="btn-link">Torres da Brava Sirena</button></li>
                         </ul>
                     </div>
                     <div class="col-lg-3 col-md-6 mb-4">
@@ -563,34 +480,17 @@
             <hr class="footer-divider">
 
             <div class="footer-bottom py-3">
-                <p class="mb-0 text-center">Site desenvolvido por <a href="#" class="footer-credit">Supremo CRM</a></p>
+                <p class="mb-0 text-center">Site desenvolvido por <span class="footer-credit">Supremo CRM</span></p>
             </div>
         </div>
     </footer>
 
     <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        (function () {
-            const buttons = document.querySelectorAll('[data-carousel-target]');
-            if (!buttons.length) return;
-
-            buttons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const target = btn.getAttribute('data-carousel-target');
-                    const direction = btn.getAttribute('data-direction') === 'prev' ? -1 : 1;
-                    const container = document.querySelector(`[data-carousel="${target}"]`);
-                    if (!container) return;
-
-                    const card = container.querySelector('[class*="col-"]');
-                    const cardWidth = card ? card.getBoundingClientRect().width : 320;
-                    const styles = getComputedStyle(container);
-                    const gap = parseFloat(styles.columnGap || styles.gap || 24);
-                    container.scrollBy({ left: (cardWidth + gap) * direction, behavior: 'smooth' });
-                });
-            });
-        })();
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script src="js/render-properties.js" defer></script>
+    <script src="js/search.js" defer></script>
 </body>
 
 </html>
